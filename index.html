@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JomExplore Malaysia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <img src="assets/jomexplore-logo.png" alt="JomExplore Malaysia Logo" class="brand-logo">
+            <div class="brand-name">
+                <span>JomExplore</span>
+                <small>MALAYSIA</small>
+            </div>
+        </a>
+
+        <div class="header-right">
+            <div class="navbar-tagline">
+                <span class="online-dot"></span>
+                Discover the beauty of Malaysia
+            </div>
+
+            <div class="language-switch">
+                <button class="language-button" id="btnBM" onclick="changeLanguage('ms')">BM</button>
+                <button class="language-button active" id="btnEN" onclick="changeLanguage('en')">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- LEFT HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-content">
+
+                <div class="welcome-label">
+                    <span>✦</span>
+                    <span data-en="WELCOME EXPLORER!" data-ms="SELAMAT DATANG PENEROKA!">
+                        WELCOME EXPLORER!
+                    </span>
+                </div>
+
+                <h1>
+                    <span data-en="Discover" data-ms="Terokai">Discover</span>
+                    <span class="highlight-word" data-en="Malaysia," data-ms="Malaysia,">Malaysia,</span>
+                    <span class="heading-line" data-en="One Quiz at a Time." data-ms="Satu Kuiz Pada Satu Masa.">
+                        One Quiz at a Time.
+                    </span>
+                </h1>
+
+                <p class="hero-description"
+                   data-en="Explore the beauty, culture, heritage and fascinating places of Malaysia through fun and interactive quizzes."
+                   data-ms="Terokai keindahan, budaya, warisan dan tempat menarik di Malaysia melalui kuiz yang menyeronokkan.">
+                    Explore the beauty, culture, heritage and fascinating places of Malaysia through fun and interactive quizzes.
+                </p>
+
+                <div class="hero-illustration">
+                    <div class="illustration-glow"></div>
+
+                    <img src="assets/malaysia-hero.png"
+                         alt="Malaysia Illustration"
+                         class="hero-image">
+
+                    <div class="floating-card card-destination">
+                        <div class="floating-icon destination-icon">📍</div>
+                        <div>
+                            <strong>13 States</strong>
+                            <small>Explore Malaysia</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-culture">
+                        <div class="floating-icon culture-icon">🏛️</div>
+                        <div>
+                            <strong>Culture & Heritage</strong>
+                            <small>Discover our identity</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-quiz">
+                        <div class="quiz-star">★</div>
+                        <div>
+                            <strong>Fun Quiz</strong>
+                            <small>Test your knowledge</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+                    <div class="hero-bottom-item">
+                        <span class="bottom-icon">🌏</span>
+                        Discover Malaysia
+                    </div>
+                    <div class="hero-bottom-item">
+                        <span class="bottom-icon">🎯</span>
+                        Learn & Play
+                    </div>
+                    <div class="hero-bottom-item">
+                        <span class="bottom-icon">⭐</span>
+                        Have Fun
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT FORM SECTION -->
+        <section class="form-section">
+            <div class="form-decoration decoration-star">✦</div>
+
+            <div class="login-card">
+
+                <!-- LOGIN FORM -->
+                <div id="loginPanel">
+
+                    <div class="form-heading">
+                        <span class="form-eyebrow"
+                              data-en="WELCOME BACK!"
+                              data-ms="SELAMAT KEMBALI!">
+                            WELCOME BACK!
+                        </span>
+
+                        <h2 data-en="Let's get started"
+                            data-ms="Mari mulakan">
+                            Let's get started
+                        </h2>
+
+                        <p data-en="Log in to continue your Malaysian adventure."
+                           data-ms="Log masuk untuk meneruskan pengembaraan anda di Malaysia.">
+                            Log in to continue your Malaysian adventure.
+                        </p>
+                    </div>
+
+                    <form id="loginForm">
+
+                        <div class="input-group">
+                            <label for="etNama"
+                                   data-en="Username"
+                                   data-ms="Nama Pengguna">
+                                Username
+                            </label>
+
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                                          stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round"/>
+                                    <circle cx="12" cy="7" r="4"
+                                            stroke="currentColor" stroke-width="2"/>
+                                </svg>
+
+                                <input type="text" id="etNama"
+                                       placeholder="Enter your username"
+                                       data-placeholder-en="Enter your username"
+                                       data-placeholder-ms="Masukkan nama pengguna"
+                                       autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="etKata"
+                                   data-en="Password"
+                                   data-ms="Kata Laluan">
+                                Password
+                            </label>
+
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="10" width="16" height="11" rx="2"
+                                          stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"
+                                          stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round"/>
+                                </svg>
+
+                                <input type="password" id="etKata"
+                                       placeholder="Enter your password"
+                                       data-placeholder-en="Enter your password"
+                                       data-placeholder-ms="Masukkan kata laluan"
+                                       autocomplete="current-password">
+
+                                <button type="button" class="password-toggle"
+                                        id="togglePassword" aria-label="Show password">
+                                    ◉
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-button"
+                                id="btnLogin"
+                                data-en="LOG IN"
+                                data-ms="LOG MASUK">
+                            LOG IN
+                        </button>
+                    </form>
+
+                    <div class="register-prompt">
+                        <span data-en="Don't have an account?"
+                              data-ms="Belum ada akaun?">
+                            Don't have an account?
+                        </span>
+
+                        <a href="#" id="btnDaftar"
+                           data-en="REGISTER"
+                           data-ms="DAFTAR">
+                            REGISTER
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="registerPanel" class="hidden">
+
+                    <div class="form-heading">
+                        <span class="form-eyebrow"
+                              data-en="JOIN THE ADVENTURE!"
+                              data-ms="SERTAI PENGEMBARAAN!">
+                            JOIN THE ADVENTURE!
+                        </span>
+
+                        <h2 data-en="Create Account"
+                            data-ms="Daftar Akaun">
+                            Create Account
+                        </h2>
+
+                        <p data-en="Create your account and start exploring Malaysia."
+                           data-ms="Cipta akaun anda dan mula meneroka Malaysia.">
+                            Create your account and start exploring Malaysia.
+                        </p>
+                    </div>
+
+                    <form id="registerForm">
+
+                        <div class="input-group">
+                            <label for="regNama"
+                                   data-en="Username"
+                                   data-ms="Nama Pengguna">
+                                Username
+                            </label>
+
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                                          stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round"/>
+                                    <circle cx="12" cy="7" r="4"
+                                            stroke="currentColor" stroke-width="2"/>
+                                </svg>
+
+                                <input type="text" id="regNama"
+                                       placeholder="Create a username"
+                                       data-placeholder-en="Create a username"
+                                       data-placeholder-ms="Cipta nama pengguna"
+                                       autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regKata"
+                                   data-en="Password"
+                                   data-ms="Kata Laluan">
+                                Password
+                            </label>
+
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="10" width="16" height="11" rx="2"
+                                          stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"
+                                          stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round"/>
+                                </svg>
+
+                                <input type="password" id="regKata"
+                                       placeholder="Create a password"
+                                       data-placeholder-en="Create a password"
+                                       data-placeholder-ms="Cipta kata laluan"
+                                       autocomplete="new-password">
+
+                                <button type="button" class="password-toggle"
+                                        id="toggleRegPassword">
+                                    ◉
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regSahkan"
+                                   data-en="Confirm Password"
+                                   data-ms="Sahkan Kata Laluan">
+                                Confirm Password
+                            </label>
+
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="10" width="16" height="11" rx="2"
+                                          stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"
+                                          stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round"/>
+                                </svg>
+
+                                <input type="password" id="regSahkan"
+                                       placeholder="Confirm your password"
+                                       data-placeholder-en="Confirm your password"
+                                       data-placeholder-ms="Sahkan kata laluan"
+                                       autocomplete="new-password">
+
+                                <button type="button" class="password-toggle"
+                                        id="toggleConfirmPassword">
+                                    ◉
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-button"
+                                data-en="REGISTER"
+                                data-ms="DAFTAR">
+                            REGISTER
+                        </button>
+                    </form>
+
+                    <div class="register-prompt">
+                        <span data-en="Already have an account?"
+                              data-ms="Sudah mempunyai akaun?">
+                            Already have an account?
+                        </span>
+
+                        <a href="#" id="btnKembaliLogin"
+                           data-en="LOG IN"
+                           data-ms="LOG MASUK">
+                            LOG IN
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="login-card-footer">
+                    <span>✦</span>
+                    <span data-en="Explore. Learn. Enjoy Malaysia."
+                          data-ms="Terokai. Pelajari. Nikmati Malaysia.">
+                        Explore. Learn. Enjoy Malaysia.
+                    </span>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <svg class="footer-wave" viewBox="0 0 1440 120"
+             preserveAspectRatio="none">
+            <path d="M0,65 C180,110 330,15 520,55 C720,100 850,110 1040,55 C1200,10 1320,35 1440,65 L1440,120 L0,120 Z"
+                  fill="#c9e4ff"/>
+        </svg>
+
+        <div class="footer-content">
+            <span>© 2026 JomExplore Malaysia</span>
+            <span data-en="Discover the beauty of Malaysia"
+                  data-ms="Terokai keindahan Malaysia">
+                Discover the beauty of Malaysia
+            </span>
+        </div>
+    </footer>
+
+    <!-- ALERT DIALOG -->
+    <dialog id="dialog">
+        <div class="dialog-icon">✦</div>
+        <h3></h3>
+        <p></p>
+
+        <div class="butang-dialog">
+            <button class="batal" type="button">Batal</button>
+            <button class="ya" type="button">Ya</button>
+        </div>
+    </dialog>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/sql-wasm.js"></script>
+    <script src="db.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

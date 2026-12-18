@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JomExplore Malaysia - Main Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-decoration decoration-one"></div>
+    <div class="background-decoration decoration-two"></div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <a href="menu.html" class="brand">
+            <img src="assets/jomexplore-logo.png"
+                 alt="JomExplore Malaysia Logo"
+                 class="brand-logo">
+
+            <div class="brand-name">
+                <span>JomExplore</span>
+                <small>MALAYSIA</small>
+            </div>
+        </a>
+
+        <div class="header-right">
+            <div class="language-switch">
+                <button class="language-button" id="btnBM"
+                        onclick="changeLanguage('ms')">BM</button>
+
+                <button class="language-button active" id="btnEN"
+                        onclick="changeLanguage('en')">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <main class="menu-container">
+
+        <section class="menu-welcome">
+
+            <img src="assets/jomexplore-logo.png"
+                 alt="JomExplore Malaysia"
+                 class="menu-logo">
+
+            <h1 id="tvSelamat">Hello, Explorer!</h1>
+
+            <p id="menuDescription"
+               data-en="Ready to discover the beauty of Malaysia?"
+               data-ms="Bersedia untuk meneroka keindahan Malaysia?">
+                Ready to discover the beauty of Malaysia?
+            </p>
+
+        </section>
+
+        <!-- MALAYSIA ILLUSTRATION -->
+        <div class="menu-illustration">
+            <img src="assets/malaysia-hero.png"
+                 alt="Malaysia Illustration"
+                 class="menu-hero-image">
+        </div>
+
+        <!-- MENU BUTTONS -->
+        <section class="menu-actions">
+
+            <button type="button"
+                    class="menu-action-button start-game-button"
+                    id="btnMulaKuiz">
+
+                <span class="button-icon">🎮</span>
+
+                <span data-en="START PLAYING"
+                      data-ms="MULA PERMAINAN">
+                    START PLAYING
+                </span>
+            </button>
+
+            <button type="button"
+                    class="menu-action-button how-to-button"
+                    id="btnCaraBermain">
+
+                <span class="button-icon">ⓘ</span>
+
+                <span data-en="HOW TO PLAY"
+                      data-ms="CARA BERMAIN">
+                    HOW TO PLAY
+                </span>
+            </button>
+
+        </section>
+
+        <!-- LOGOUT -->
+        <section class="logout-section">
+
+            <button type="button"
+                    class="logout-button"
+                    id="btnKeluar">
+
+                <span class="button-icon">↪</span>
+
+                <span data-en="LOG OUT"
+                      data-ms="LOG KELUAR">
+                    LOG OUT
+                </span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <svg class="footer-wave" viewBox="0 0 1440 120"
+             preserveAspectRatio="none">
+            <path d="M0,65 C180,110 330,15 520,55 C720,100 850,110 1040,55 C1200,10 1320,35 1440,65 L1440,120 L0,120 Z"
+                  fill="#c9e4ff"/>
+        </svg>
+
+        <div class="footer-content">
+            <span>© 2026 JomExplore Malaysia</span>
+            <span data-en="Discover the beauty of Malaysia"
+                  data-ms="Terokai keindahan Malaysia">
+                Discover the beauty of Malaysia
+            </span>
+        </div>
+    </footer>
+
+    <!-- LOGOUT ALERT DIALOG -->
+    <dialog id="dialog">
+        <div class="dialog-icon">↪</div>
+        <h3></h3>
+        <p></p>
+
+        <div class="butang-dialog">
+            <button class="batal" type="button">Cancel</button>
+            <button class="ya" type="button">Yes</button>
+        </div>
+    </dialog>
+
+    <script src="ui.js"></script>
+    <script src="menu.js"></script>
+
+</body>
+</html>
