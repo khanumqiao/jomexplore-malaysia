@@ -1,4 +1,3 @@
-
 const loginPanel = document.getElementById("loginPanel");
 const registerPanel = document.getElementById("registerPanel");
 
@@ -12,20 +11,30 @@ const regNama = document.getElementById("regNama");
 const regKata = document.getElementById("regKata");
 const regSahkan = document.getElementById("regSahkan");
 
-let bahasaSemasa = "en";
+let bahasaSemasa =
+    localStorage.getItem("jomexplore-language") || "en";
+
 
 // ======================================
 // DATABASE INITIALIZATION
 // ======================================
 
-bukaDB()
+const databaseReady = bukaDB();
+
+databaseReady
     .then(() => {
         console.log("JomExplore Malaysia sedia digunakan.");
     })
     .catch(error => {
         console.error("Database gagal dibuka:", error);
-        toast("Database could not be opened.");
+
+        toast(
+            bahasaSemasa === "ms"
+                ? "Database tidak dapat dibuka."
+                : "Database could not be opened."
+        );
     });
+
 
 // ======================================
 // LANGUAGE
@@ -53,16 +62,19 @@ function changeLanguage(bahasa) {
     });
 
     document.getElementById("btnBM").classList.toggle(
-        "active", bahasa === "ms"
+        "active",
+        bahasa === "ms"
     );
 
     document.getElementById("btnEN").classList.toggle(
-        "active", bahasa === "en"
+        "active",
+        bahasa === "en"
     );
 }
 
+
 // ======================================
-// SWITCH LOGIN / REGISTER FORM
+// SWITCH LOGIN / REGISTER
 // ======================================
 
 document.getElementById("btnDaftar").addEventListener("click", function (e) {
@@ -74,6 +86,7 @@ document.getElementById("btnDaftar").addEventListener("click", function (e) {
     registerForm.reset();
 });
 
+
 document.getElementById("btnKembaliLogin").addEventListener("click", function (e) {
     e.preventDefault();
 
@@ -83,16 +96,19 @@ document.getElementById("btnKembaliLogin").addEventListener("click", function (e
     loginForm.reset();
 });
 
+
 // ======================================
 // LOGIN
 // ======================================
 
-loginForm.addEventListener("submit", function (e) {
+loginForm.addEventListener("submit", async function (e) {
     e.preventDefault();
-    logMasuk();
+
+    await logMasuk();
 });
 
-function logMasuk() {
+
+async function logMasuk() {
     const nama = etNama.value.trim();
     const kata = etKata.value;
 
@@ -102,41 +118,62 @@ function logMasuk() {
                 ? "Sila isi semua ruangan."
                 : "Please fill in all fields."
         );
+
         return;
     }
 
-    if (semakLogin(nama, kata)) {
+    try {
+        await databaseReady;
+
+        const pengguna = semakLogin(nama, kata);
+
+        if (pengguna) {
+
+            sessionStorage.setItem("nama", pengguna.nama);
+            sessionStorage.setItem("penggunaId", pengguna.id);
+
+            toast(
+                bahasaSemasa === "ms"
+                    ? "Log masuk berjaya!"
+                    : "Login successful!"
+            );
+
+            setTimeout(() => {
+                window.location.href = "menu.html";
+            }, 1000);
+
+        } else {
+            toast(
+                bahasaSemasa === "ms"
+                    ? "Nama pengguna atau kata laluan salah."
+                    : "Incorrect username or password."
+            );
+        }
+
+    } catch (error) {
+        console.error("Login error:", error);
+
         toast(
             bahasaSemasa === "ms"
-                ? "Log masuk berjaya!"
-                : "Login successful!"
-        );
-
-        sessionStorage.setItem("nama", nama);
-
-        setTimeout(() => {
-            window.location.href = "menu.html";
-        }, 1000);
-
-    } else {
-        toast(
-            bahasaSemasa === "ms"
-                ? "Nama pengguna atau kata laluan salah."
-                : "Incorrect username or password."
+                ? "Log masuk tidak berjaya. Sila cuba lagi."
+                : "Unable to log in. Please try again."
         );
     }
 }
+
 
 // ======================================
 // REGISTER
 // ======================================
 
-registerForm.addEventListener("submit", function (e) {
+registerForm.addEventListener("submit", async function (e) {
     e.preventDefault();
-    daftarBaharu();
+
+    await daftarBaharu();
 });
 
-function daftarBaharu() {
+
+async function daftarBaharu() {
     const nama = regNama.value.trim();
     const kata = regKata.value;
     const sahkan = regSahkan.value;
@@ -147,6 +184,7 @@ function daftarBaharu() {
                 ? "Sila lengkapkan semua ruangan."
                 : "Please complete all fields."
         );
+
         return;
     }
 
@@ -156,6 +194,7 @@ function daftarBaharu() {
                 ? "Kata laluan mesti sekurang-kurangnya 4 aksara."
                 : "Password must be at least 4 characters."
         );
+
         return;
     }
 
@@ -165,36 +204,53 @@ function daftarBaharu() {
                 ? "Kata laluan tidak sepadan."
                 : "Passwords do not match."
         );
+
         return;
     }
 
-    const berjaya = daftar(nama, kata);
+    try {
+        await databaseReady;
 
-    if (berjaya) {
+        const berjaya = daftar(nama, kata);
+
+        if (berjaya) {
+
+            toast(
+                bahasaSemasa === "ms"
+                    ? "Pendaftaran berjaya!"
+                    : "Registration successful!"
+            );
+
+            registerForm.reset();
+
+            setTimeout(() => {
+                registerPanel.classList.add("hidden");
+                loginPanel.classList.remove("hidden");
+
+                etNama.value = nama;
+                etKata.value = "";
+
+            }, 1200);
+
+        } else {
+            toast(
+                bahasaSemasa === "ms"
+                    ? "Nama pengguna telah digunakan."
+                    : "Username already exists."
+            );
+        }
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
         toast(
             bahasaSemasa === "ms"
-                ? "Pendaftaran berjaya!"
-                : "Registration successful!"
-        );
-
-        registerForm.reset();
-
-        setTimeout(() => {
-            registerPanel.classList.add("hidden");
-            loginPanel.classList.remove("hidden");
-
-            etNama.value = nama;
-            etKata.value = "";
-        }, 1200);
-
-    } else {
-        toast(
-            bahasaSemasa === "ms"
-                ? "Nama pengguna telah digunakan."
-                : "Username already exists."
+                ? "Pendaftaran tidak berjaya."
+                : "Registration failed."
         );
     }
 }
+
 
 // ======================================
 // SHOW / HIDE PASSWORD
@@ -205,9 +261,11 @@ function togglePasswordField(inputId, buttonId) {
     const button = document.getElementById(buttonId);
 
     button.addEventListener("click", () => {
+
         if (input.type === "password") {
             input.type = "text";
             button.textContent = "◎";
+
         } else {
             input.type = "password";
             button.textContent = "◉";
@@ -215,15 +273,14 @@ function togglePasswordField(inputId, buttonId) {
     });
 }
 
+
 togglePasswordField("etKata", "togglePassword");
 togglePasswordField("regKata", "toggleRegPassword");
 togglePasswordField("regSahkan", "toggleConfirmPassword");
+
 
 // ======================================
 // INITIAL LANGUAGE
 // ======================================
 
-const bahasaDisimpan =
-    localStorage.getItem("jomexplore-language") || "en";
-
-changeLanguage(bahasaDisimpan);
+changeLanguage(bahasaSemasa);

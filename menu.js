@@ -1,27 +1,13 @@
+// ======================================
+// CHECK USER SESSION
+// ======================================
 
 const namaPengguna = sessionStorage.getItem("nama");
-
-// ======================================
-// CHECK LOGIN SESSION
-// ======================================
 
 if (!namaPengguna) {
     window.location.href = "index.html";
 }
 
-// ======================================
-// DISPLAY USERNAME
-// ======================================
-
-function paparNamaPengguna() {
-    const bahasa = localStorage.getItem("jomexplore-language") || "en";
-
-    const ucapan = bahasa === "ms"
-        ? `Hai, ${namaPengguna}!`
-        : `Hello, ${namaPengguna}!`;
-
-    document.getElementById("tvSelamat").textContent = ucapan;
-}
 
 // ======================================
 // LANGUAGE
@@ -38,66 +24,110 @@ function changeLanguage(bahasa) {
     });
 
     document.getElementById("btnBM").classList.toggle(
-        "active", bahasa === "ms"
+        "active",
+        bahasa === "ms"
     );
 
     document.getElementById("btnEN").classList.toggle(
-        "active", bahasa === "en"
+        "active",
+        bahasa === "en"
     );
 
-    paparNamaPengguna();
+    paparNamaPengguna(bahasa);
 }
 
+
 // ======================================
-// LOGOUT
+// DISPLAY USERNAME
 // ======================================
 
-document.getElementById("btnKeluar").addEventListener("click", function () {
+function paparNamaPengguna(bahasa) {
+    const element = document.getElementById("tvSelamat");
 
-    const bahasa = localStorage.getItem("jomexplore-language") || "en";
+    if (!element) return;
 
-    const tajuk = bahasa === "ms"
-        ? "Log Keluar"
-        : "Log Out";
+    if (bahasa === "ms") {
+        element.textContent = `Helo, ${namaPengguna}!`;
+    } else {
+        element.textContent = `Hello, ${namaPengguna}!`;
+    }
+}
 
-    const mesej = bahasa === "ms"
-        ? "Adakah anda pasti mahu log keluar?"
-        : "Are you sure you want to log out?";
 
-    alertDialog(tajuk, mesej, function () {
-        sessionStorage.removeItem("nama");
-        window.location.href = "index.html";
-    });
+// ======================================
+// START QUIZ
+// ======================================
 
+document.getElementById("btnMulaKuiz").addEventListener("click", () => {
+    window.location.href = "quiz.html";
 });
 
+
 // ======================================
-// START GAME - PLACEHOLDER
+// HOW TO PLAY
 // ======================================
 
-document.getElementById("btnMulaKuiz").addEventListener("click", function () {
-    const bahasa = localStorage.getItem("jomexplore-language") || "en";
-
-    toast(
-        bahasa === "ms"
-            ? "Permainan kuiz akan disediakan kemudian."
-            : "Quiz game will be available soon."
-    );
+document.getElementById("btnCaraBermain").addEventListener("click", () => {
+    window.location.href = "how-to-play.html";
 });
 
+
 // ======================================
-// HOW TO PLAY - PLACEHOLDER
+// LOGOUT DIALOG
 // ======================================
 
-document.getElementById("btnCaraBermain").addEventListener("click", function () {
-    const bahasa = localStorage.getItem("jomexplore-language") || "en";
+const dialog = document.getElementById("dialog");
 
-    toast(
-        bahasa === "ms"
-            ? "Panduan permainan akan disediakan kemudian."
-            : "Game instructions will be available soon."
-    );
+const dialogTitle = dialog.querySelector("h3");
+const dialogMessage = dialog.querySelector("p");
+
+const btnBatal = dialog.querySelector(".batal");
+const btnYa = dialog.querySelector(".ya");
+
+
+document.getElementById("btnKeluar").addEventListener("click", () => {
+
+    const bahasa =
+        localStorage.getItem("jomexplore-language") || "en";
+
+    if (bahasa === "ms") {
+        dialogTitle.textContent = "Log Keluar?";
+        dialogMessage.textContent =
+            "Adakah anda pasti ingin log keluar?";
+
+        btnBatal.textContent = "Batal";
+        btnYa.textContent = "Ya";
+
+    } else {
+        dialogTitle.textContent = "Log Out?";
+        dialogMessage.textContent =
+            "Are you sure you want to log out?";
+
+        btnBatal.textContent = "Cancel";
+        btnYa.textContent = "Yes";
+    }
+
+    dialog.showModal();
 });
+
+
+// Cancel logout
+btnBatal.addEventListener("click", () => {
+    dialog.close();
+});
+
+
+// Confirm logout
+btnYa.addEventListener("click", () => {
+
+    sessionStorage.removeItem("nama");
+    sessionStorage.removeItem("penggunaId");
+
+    dialog.close();
+
+    window.location.href = "index.html";
+});
+
 
 // ======================================
 // INITIAL LANGUAGE

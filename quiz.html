@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JomExplore Malaysia - Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz-pages.css">
+</head>
+
+<body>
+
+    <main class="quiz-page">
+
+        <a href="menu.html" class="quiz-back-link">
+            ← Back to Menu
+        </a>
+
+        <section class="quiz-card">
+
+            <div class="quiz-header">
+                <span id="questionNumber">Question 1 of 5</span>
+                <span id="scoreDisplay">Score: 0</span>
+            </div>
+
+            <div class="quiz-progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <h1 id="questionTitle">
+                Where is this destination?
+            </h1>
+
+            <div class="destination-visual" id="destinationVisual">
+                🏙️
+            </div>
+
+            <div class="answer-options" id="answerOptions"></div>
+
+            <p id="feedbackMessage"></p>
+
+            <button type="button" id="nextButton" disabled>
+                Next Question
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/sql-wasm.js"></script>
+    <script src="db.js"></script>
+    <script src="quiz.js"></script>
+
+</body>
+</html>

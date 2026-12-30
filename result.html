@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JomExplore Malaysia - Result</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz-pages.css">
+</head>
+
+<body>
+
+    <main class="quiz-page">
+
+        <section class="result-card">
+
+            <div class="result-trophy">🏆</div>
+
+            <h1 id="resultTitle">Great Job!</h1>
+
+            <h2 id="resultSubtitle">Quiz Completed!</h2>
+
+            <p id="resultMessage">
+                You have completed the quiz!
+            </p>
+
+            <div class="final-score">
+                <span>Your Score</span>
+                <strong id="finalScore">0/5</strong>
+            </div>
+
+            <div class="score-breakdown">
+
+                <div class="score-box correct-box">
+                    <span>Correct Answers</span>
+                    <strong id="correctCount">0</strong>
+                </div>
+
+                <div class="score-box wrong-box">
+                    <span>Wrong Answers</span>
+                    <strong id="wrongCount">0</strong>
+                </div>
+
+            </div>
+
+            <p id="resultDate"></p>
+
+            <div class="result-actions">
+
+                <button type="button" id="playAgain">
+                    Play Again
+                </button>
+
+                <button type="button" id="backToMenu">
+                    Back to Menu
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/sql-wasm.js"></script>
+    <script src="db.js"></script>
+    <script src="result.js"></script>
+
+</body>
+</html>

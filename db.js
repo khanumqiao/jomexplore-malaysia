@@ -1,84 +1,281 @@
-
 const KUNCI_DB = "jomexplore.db";
 
 let db = null;
+let databasePromise = null;
+
+
+// ======================================
+// DATABASE INITIALIZATION
+// ======================================
 
 async function bukaDB() {
-    const SQL = await initSqlJs({
-        locateFile: file =>
-            "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/" + file
-    });
+    if (db) return db;
+    if (databasePromise) return databasePromise;
 
-    const simpanan = localStorage.getItem(KUNCI_DB);
+    databasePromise = (async () => {
+        const SQL = await initSqlJs({
+            locateFile: file =>
+                `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.17.0/${file}`
+        });
 
-    if (simpanan) {
-        db = new SQL.Database(keBait(simpanan));
-    } else {
-        db = new SQL.Database();
+        const dataSediaAda = localStorage.getItem(KUNCI_DB);
+
+        if (dataSediaAda) {
+            db = new SQL.Database(keBait(dataSediaAda));
+        } else {
+            db = new SQL.Database();
+        }
 
         db.run(`
-            CREATE TABLE pengguna (
+            CREATE TABLE IF NOT EXISTS pengguna (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nama_pengguna TEXT UNIQUE NOT NULL,
+                nama_pengguna TEXT NOT NULL UNIQUE,
                 kata_laluan TEXT NOT NULL
-            )
+            );
         `);
 
-        // Sesi akan datang: tambah jadual tema kuiz.
-        simpanDB();
-    }
+        db.run(`
+            CREATE TABLE IF NOT EXISTS skor_kuiz (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                pengguna_id INTEGER NOT NULL,
+                jumlah_soalan INTEGER NOT NULL,
+                jawapan_betul INTEGER NOT NULL,
+                jawapan_salah INTEGER NOT NULL,
+                jumlah_markah INTEGER NOT NULL,
+                tarikh_masa TEXT NOT NULL,
+                FOREIGN KEY (pengguna_id)
+                    REFERENCES pengguna(id)
+            );
+        `);
 
-    console.log("Database berjaya dibuka.");
+        simpanDB();
+
+        return db;
+    })();
+
+    try {
+        return await databasePromise;
+    } catch (error) {
+        databasePromise = null;
+        db = null;
+        throw error;
+    }
 }
+
+
+// ======================================
+// SAVE DATABASE
+// ======================================
 
 function simpanDB() {
     if (!db) return;
 
     const data = db.export();
-    localStorage.setItem(KUNCI_DB, keTeks(data));
+
+    localStorage.setItem(
+        KUNCI_DB,
+        keTeks(data)
+    );
 }
 
-function daftar(nama, kataLaluan) {
-    if (!db) return false;
 
+// ======================================
+// REGISTER USER
+// ======================================
+
+function daftar(nama, kataLaluan) {
     try {
-        db.run(
-            `INSERT INTO pengguna (nama_pengguna, kata_laluan)
-             VALUES (?, ?)`,
-            [nama, kataLaluan]
-        );
+        const statement = db.prepare(`
+            INSERT INTO pengguna (
+                nama_pengguna,
+                kata_laluan
+            )
+            VALUES (?, ?)
+        `);
+
+        statement.run([nama, kataLaluan]);
+        statement.free();
 
         simpanDB();
+
         return true;
 
     } catch (error) {
-        console.error("Ralat pendaftaran:", error);
+        console.error("Registration error:", error);
         return false;
     }
 }
 
+
+// ======================================
+// LOGIN USER
+// ======================================
+
 function semakLogin(nama, kataLaluan) {
-    if (!db) return false;
+    const statement = db.prepare(`
+        SELECT id, nama_pengguna
+        FROM pengguna
+        WHERE nama_pengguna = ?
+        AND kata_laluan = ?
+    `);
 
-    const hasil = db.exec(
-        `SELECT id FROM pengguna
-         WHERE nama_pengguna = ?
-         AND kata_laluan = ?`,
-        [nama, kataLaluan]
-    );
+    statement.bind([nama, kataLaluan]);
 
-    return hasil.length > 0 && hasil[0].values.length > 0;
-}
+    let pengguna = null;
 
-function keTeks(bait) {
-    let teks = "";
+    if (statement.step()) {
+        const rekod = statement.getAsObject();
 
-    for (let i = 0; i < bait.length; i++) {
-        teks += String.fromCharCode(bait[i]);
+        pengguna = {
+            id: rekod.id,
+            nama: rekod.nama_pengguna
+        };
     }
 
-    return btoa(teks);
+    statement.free();
+
+    return pengguna;
 }
+
+
+// ======================================
+// SAVE QUIZ SCORE
+// ======================================
+
+function simpanSkor(
+    penggunaId,
+    jumlahSoalan,
+    jawapanBetul,
+    jawapanSalah
+) {
+    try {
+        const statement = db.prepare(`
+            INSERT INTO skor_kuiz (
+                pengguna_id,
+                jumlah_soalan,
+                jawapan_betul,
+                jawapan_salah,
+                jumlah_markah,
+                tarikh_masa
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+        `);
+
+        statement.run([
+            penggunaId,
+            jumlahSoalan,
+            jawapanBetul,
+            jawapanSalah,
+            jawapanBetul,
+            new Date().toISOString()
+        ]);
+
+        statement.free();
+
+        simpanDB();
+
+        return true;
+
+    } catch (error) {
+        console.error("Score saving error:", error);
+        return false;
+    }
+}
+
+
+// ======================================
+// GET LATEST QUIZ RESULT
+// ======================================
+
+function dapatkanKeputusanTerakhir(penggunaId) {
+    const statement = db.prepare(`
+        SELECT
+            jumlah_soalan,
+            jawapan_betul,
+            jawapan_salah,
+            jumlah_markah,
+            tarikh_masa
+        FROM skor_kuiz
+        WHERE pengguna_id = ?
+        ORDER BY id DESC
+        LIMIT 1
+    `);
+
+    statement.bind([penggunaId]);
+
+    let keputusan = null;
+
+    if (statement.step()) {
+        const rekod = statement.getAsObject();
+
+        keputusan = {
+            total: rekod.jumlah_soalan,
+            correct: rekod.jawapan_betul,
+            wrong: rekod.jawapan_salah,
+            score: rekod.jumlah_markah,
+            date: rekod.tarikh_masa
+        };
+    }
+
+    statement.free();
+
+    return keputusan;
+}
+
+
+// ======================================
+// GET QUIZ HISTORY
+// ======================================
+
+function dapatkanSejarahKuiz(penggunaId) {
+    const statement = db.prepare(`
+        SELECT
+            jumlah_soalan,
+            jawapan_betul,
+            jawapan_salah,
+            jumlah_markah,
+            tarikh_masa
+        FROM skor_kuiz
+        WHERE pengguna_id = ?
+        ORDER BY id DESC
+    `);
+
+    statement.bind([penggunaId]);
+
+    const sejarah = [];
+
+    while (statement.step()) {
+        const rekod = statement.getAsObject();
+
+        sejarah.push({
+            total: rekod.jumlah_soalan,
+            correct: rekod.jawapan_betul,
+            wrong: rekod.jawapan_salah,
+            score: rekod.jumlah_markah,
+            date: rekod.tarikh_masa
+        });
+    }
+
+    statement.free();
+
+    return sejarah;
+}
+
+
+// ======================================
+// CONVERT DATABASE DATA
+// ======================================
+
+function keTeks(bait) {
+    let binari = "";
+
+    for (let i = 0; i < bait.length; i++) {
+        binari += String.fromCharCode(bait[i]);
+    }
+
+    return btoa(binari);
+}
+
 
 function keBait(teks) {
     const binari = atob(teks);
